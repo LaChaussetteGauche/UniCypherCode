@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4mtrb6a3tq0e"]
 
-[ext_resource type="Script" uid="uid://cve3qtu58apw7" path="res://Desktop/Scripts/settings_desktop.gd" id="1_d28bi"]
+[ext_resource type="Script" uid="uid://bevg8yy6l0rrx" path="res://Desktop/Scripts/settings_desktop.gd" id="1_d28bi"]
 [ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="1_myhkn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myhkn"]

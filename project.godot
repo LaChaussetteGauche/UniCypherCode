@@ -31,6 +31,15 @@ gdscript/warnings/untyped_declaration=1
 
 window/stretch/aspect="ignore"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdcc/plugin.cfg")
+
+[gdcc]
+
+compilation_server/port=35787
+compilation_server/launch_command="\"/home/LCG/.local/share/godot/gdcc/runtimes/8805bd0507604f1065372250621d02660104fe16e31db09ede08f8dda13a52bb/jre/bin/java\" --enable-native-access=ALL-UNNAMED \"-Dgdparser.gdscript.resourceDir=/home/LCG/.local/share/godot/gdcc/compilers/release-431114046/native\" -jar \"/home/LCG/.local/share/godot/gdcc/compilers/release-431114046/gdcc.jar\" serve --host {host} --port {port}"
+
 [input]
 
 clear={

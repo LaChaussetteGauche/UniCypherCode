@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://f7gqau348lam"]
 
-[ext_resource type="Script" uid="uid://bugrpux1d4bbv" path="res://Desktop/Scripts/decode_desktop.gd" id="1_wa3j5"]
+[ext_resource type="Script" uid="uid://cs15kscnx3rvf" path="res://Desktop/Scripts/decode_desktop.gd" id="1_wa3j5"]
 [ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="3_enoum"]
 
 [node name="Decode" type="Control" unique_id=680072098]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3hir4cg5kkrd"]
 
-[ext_resource type="Script" uid="uid://b0y4labjwuu3o" path="res://Desktop/Scripts/encode_desktop.gd" id="1_hhm2o"]
+[ext_resource type="Script" uid="uid://bso7kfchsk1oo" path="res://Desktop/Scripts/encode_desktop.gd" id="1_3ofns"]
 [ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="2_gekn8"]
 
 [node name="Encode" type="Control" unique_id=1446872324]
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_hhm2o")
+script = ExtResource("1_3ofns")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=589147083]
 layout_mode = 1
