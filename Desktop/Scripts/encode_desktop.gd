@@ -10,8 +10,7 @@ var has_error := false
 var version := 3
 
 
-# Gère les raccourcis claviers et évite un bug de Godot sur X11:
-# https://github.com/godotengine/godot/pull/125594
+# Gère les raccourcis claviers et évite un bug de Godot sur X11
 func input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("clear"):
 		_on_clear_button_pressed()
@@ -40,16 +39,18 @@ func set_value(value: String) -> void:
 func set_version(ver: int) -> void:
 	match ver:
 		3:
+			if version == 1:
+				line_edit.text = ""
 			version = 3
 			line_edit.editable = true
-			line_edit.max_length = 18
-			line_edit.text = ""
+			line_edit.max_length = 0
 			option_button.select(2)
 		2:
+			if version != 2:
+				line_edit.text = ""
 			version = 2
 			line_edit.editable = true
 			line_edit.max_length = 1
-			line_edit.text = ""
 			option_button.select(3)
 		1:
 			version = 1
@@ -74,15 +75,15 @@ func _on_text_edit_text_changed() -> void:
 		label.text = ""
 		return
 	
-	var offset: int
+	var offset: String
 	if line_edit.text != "":
 		if line_edit.text.is_valid_int() or version == 1:
-			offset = int(line_edit.text)
+			offset = line_edit.text
 		else:
 			error()
 			return
 	else:
-		offset = randi_range(1, 9)
+		offset = str(randi_range(1, 9))
 	
 	match version:
 		3:
@@ -90,30 +91,30 @@ func _on_text_edit_text_changed() -> void:
 		2:
 			label.text = encode_2(text_edit.text, offset)
 		1:
-			label.text = encode_1(text_edit.text, offset)
+			label.text = encode_1(text_edit.text)
 
 # Encode le texte et le renvoie (v3.0)
-func encode(value: String, offset: int) -> String:
-	var encoded_string := add_recursive_index(str(offset))
+func encode(value: String, offset: String) -> String:
+	var encoded_string := add_recursive_index(offset)
 	
 	for i in len(value):
-		var unicode := str(value.unicode_at(i) + offset)
+		var unicode := add_numbers_from_strings(str(value.unicode_at(i)), offset)
 		encoded_string = encoded_string + add_recursive_index(unicode)
 	
 	return encoded_string
 
 # Encode le texte et le renvoie (v2.0)
-func encode_2(value: String, offset: int) -> String:
-	var encoded_string := str(offset)
+func encode_2(value: String, offset: String) -> String:
+	var encoded_string := offset
 	
 	for i in len(value):
-		var unicode := str(value.unicode_at(i) + offset)
+		var unicode := str(value.unicode_at(i) + int(offset))
 		encoded_string = encoded_string + str(len(unicode)) + unicode
 	
 	return encoded_string
 
 # Encode le texte et le renvoie (v2.0)
-func encode_1(value: String, _offset: int) -> String:
+func encode_1(value: String) -> String:
 	var encoded_string := ""
 	
 	for i in len(value):
@@ -138,6 +139,42 @@ func add_recursive_index(value: String) -> String:
 		result = "0" + result
 	
 	return result + value
+
+
+# Additionne 2 nombres en additionnant manuellement chaque chiffre de façon à garder
+# une string le plus possible pour éviter une erreur d'overflow des integers.
+func add_numbers_from_strings(num_1: String, num_2: String) -> String:
+	var length: int = max(len(num_1), len(num_2))
+	var carryover := "0"
+	var result := ""
+	
+	if len(num_1) < len(num_2):
+		for i in len(num_2) - len(num_1):
+			num_1 = "0" + num_1
+	elif len(num_1) > len(num_2):
+		for i in len(num_1) - len(num_2):
+			num_2 = "0" + num_2
+	
+	for i in length:
+		var digits_array := add_digits(num_1[length - i - 1], num_2[length - i - 1], carryover)
+		result = digits_array[0] + result
+		carryover = digits_array[1]
+	
+	if int(carryover) > 0:
+		result = carryover + result
+	
+	return result
+
+# Additionne 2 chiffres et un "surplus" (je sais plus comment on appelle le 
+# nombre qu'on change de colonne). Renvoie un Array avec le résultat (1 chiffre)
+# et un "surplus" si besoin.
+func add_digits(digit_1: String, digit_2: String, carryover: String) -> Array[String]:
+	var addition_result := str(int(digit_1) + int(digit_2) + int(carryover))
+	
+	if len(addition_result) > 1:
+		return [addition_result[1], addition_result[0]]
+	else:
+		return [addition_result, "0"]
 
 
 # Copie le texte de Label s'il n'y a pas d'erreur

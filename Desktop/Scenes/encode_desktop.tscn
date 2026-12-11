@@ -73,7 +73,6 @@ layout_mode = 2
 theme = ExtResource("2_gekn8")
 placeholder_text = "OFFSET"
 alignment = 1
-max_length = 18
 caret_blink = true
 
 [node name="SwitchButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1734408119]

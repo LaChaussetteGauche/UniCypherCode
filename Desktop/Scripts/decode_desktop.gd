@@ -11,8 +11,7 @@ var version := 3
 var str_offset: String
 
 
-# Gère les raccourcis claviers et évite un bug de Godot sur X11:
-# https://github.com/godotengine/godot/pull/125594
+# Gère les raccourcis claviers et évite un bug de Godot sur X11
 func input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("clear"):
 		_on_clear_button_pressed()
@@ -91,13 +90,13 @@ func _on_text_edit_text_changed() -> void:
 
 # Décode le texte et le renvoie (v3.0)
 func decode(value: String) -> String:
-	var offset: int
+	var offset: String
 	var result := ""
 	var i := 0
 	
 	var recursiveness := int(value[i])
 	if recursiveness == 0:
-		offset = int(value[i + 1])
+		offset = value[i + 1]
 		i += 2
 	else:
 		var length := "1"
@@ -115,7 +114,7 @@ func decode(value: String) -> String:
 		for j in int(length):
 			if i >= len(value):
 				return "ERROR"
-			offset = int(str(offset) + value[i])
+			offset = offset + value[i]
 			i += 1
 	
 	while i < len(value):
@@ -124,7 +123,7 @@ func decode(value: String) -> String:
 		if recursiveness == 0:
 			if i + 1 >= len(value):
 				return "ERROR"
-			chr = String.chr(int(value[i + 1]) - offset)
+			chr = String.chr(int(value[i + 1]) - int(offset))
 			i += 2
 		else:
 			var length := "1"
@@ -146,7 +145,7 @@ func decode(value: String) -> String:
 				code = code + value[i]
 				i += 1
 			
-			chr = String.chr(int(code) - offset)
+			chr = String.chr(int(substract_numbers_from_strings(code, offset)))
 		
 		result = result + chr
 	
@@ -206,6 +205,44 @@ func decode_1(value: String) -> String:
 	
 	str_offset = "0"
 	return result
+
+
+# Soustrais 2 nombres en soustrayant manuellement chaque chiffre de façon à garder
+# une string le plus possible pour éviter une erreur d'overflow des integers.
+func substract_numbers_from_strings(num_1: String, num_2: String) -> String:
+	var length: int = max(len(num_1), len(num_2))
+	var carryover := "0"
+	var result := ""
+	
+	if len(num_1) < len(num_2):
+		for i in len(num_2) - len(num_1):
+			num_1 = "0" + num_1
+	elif len(num_1) > len(num_2):
+		for i in len(num_1) - len(num_2):
+			num_2 = "0" + num_2
+	
+	for i in length:
+		var digits_array := substract_digits(num_1[length - i - 1], num_2[length - i - 1], carryover)
+		result = digits_array[0] + result
+		carryover = digits_array[1]
+	
+	return result
+
+# Soustrais 2 chiffres et un "surplus" (je sais plus comment on appelle le 
+# nombre qu'on change de colonne). Renvoie un Array avec le résultat (1 chiffre)
+# et un "surplus" si besoin.
+func substract_digits(digit_1: String, digit_2: String, carryover: String) -> Array[String]:
+	var substraction_result: String
+	var will_carryover: String
+	
+	if int(digit_1) - int(digit_2) - int(carryover) >= 0:
+		substraction_result = str(int(digit_1) - int(digit_2) - int(carryover))
+		will_carryover = "0"
+	else:
+		substraction_result = str(int(digit_1) + 10 - int(digit_2) - int(carryover))
+		will_carryover = "1"
+	
+	return [substraction_result, will_carryover]
 
 
 # Copie le texte de Label s'il n'y a pas d'erreur
