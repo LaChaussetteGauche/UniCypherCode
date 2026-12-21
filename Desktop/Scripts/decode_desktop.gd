@@ -10,6 +10,19 @@ var has_error := false
 var version := 3
 var str_offset: String
 
+var symbols_dict := {
+	"#": "0",
+	"@": "1",
+	"$": "2",
+	"§": "3",
+	"|": "4",
+	"~": "5",
+	"&": "6",
+	"²": "7",
+	"!": "8",
+	"%": "9",
+}
+
 
 # Gère les raccourcis claviers et évite un bug de Godot sur X11
 func input(_event: InputEvent) -> void:
@@ -62,23 +75,24 @@ func error() -> void:
 func _on_text_edit_text_changed() -> void:
 	has_error = false
 	var text := ""
+	var text_to_encode := unshuffle(text_edit.text)
 	label.add_theme_color_override(&"font_color", Color.hex(0xcdd6f4ff))
 	
 	if text_edit.text == "":
 		label.text = ""
 		offset_button.text = "OFFSET"
 		return
-	elif !text_edit.text.is_valid_int() or len(text_edit.text) < 2:
+	elif !text_to_encode.is_valid_int() or len(text_to_encode) < 2:
 		error()
 		return
 	
 	match version:
 		3:
-			text = decode(text_edit.text)
+			text = decode(text_to_encode)
 		2:
-			text = decode_2(text_edit.text)
+			text = decode_2(text_to_encode)
 		1:
-			text = decode_1(text_edit.text)
+			text = decode_1(text_to_encode)
 	
 	offset_button.text = str_offset
 	
@@ -86,6 +100,14 @@ func _on_text_edit_text_changed() -> void:
 		error()
 	else:
 		label.text = text
+
+# Enlève le bordel
+func unshuffle(string: String) -> String:
+	for i in len(string):
+		if !string[i].is_valid_int():
+			string[i] = symbols_dict.get(string[i])
+	
+	return string
 
 
 # Décode le texte et le renvoie (v3.0)

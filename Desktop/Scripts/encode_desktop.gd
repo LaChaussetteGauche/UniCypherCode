@@ -5,9 +5,23 @@ class_name Encode
 @onready var line_edit: LineEdit = $MarginContainer/HBoxContainer/VBoxContainer3/LineEdit
 @onready var option_button: OptionButton = $MarginContainer/HBoxContainer/VBoxContainer3/OptionButton
 @onready var label: Label = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/Label
+@onready var symbols_check_box: CheckBox = $MarginContainer/HBoxContainer/VBoxContainer3/SymbolsCheckBox
 
 var has_error := false
 var version := 3
+
+var symbols_dict := {
+	"0": "#",
+	"1": "@",
+	"2": "$",
+	"3": "§",
+	"4": "|",
+	"5": "~",
+	"6": "&",
+	"7": "²",
+	"8": "!",
+	"9": "%",
+}
 
 
 # Gère les raccourcis claviers et évite un bug de Godot sur X11
@@ -101,7 +115,10 @@ func encode(value: String, offset: String) -> String:
 		var unicode := add_numbers_from_strings(str(value.unicode_at(i)), offset)
 		encoded_string = encoded_string + add_recursive_index(unicode)
 	
-	return encoded_string
+	if symbols_check_box.button_pressed:
+		return shuffle_symbols(encoded_string)
+	else:
+		return encoded_string
 
 # Encode le texte et le renvoie (v2.0)
 func encode_2(value: String, offset: String) -> String:
@@ -111,7 +128,10 @@ func encode_2(value: String, offset: String) -> String:
 		var unicode := str(value.unicode_at(i) + int(offset))
 		encoded_string = encoded_string + str(len(unicode)) + unicode
 	
-	return encoded_string
+	if symbols_check_box.button_pressed:
+		return shuffle_symbols(encoded_string)
+	else:
+		return encoded_string
 
 # Encode le texte et le renvoie (v2.0)
 func encode_1(value: String) -> String:
@@ -121,7 +141,10 @@ func encode_1(value: String) -> String:
 		var unicode := str(value.unicode_at(i))
 		encoded_string = encoded_string + str(len(unicode)) + unicode
 	
-	return encoded_string
+	if symbols_check_box.button_pressed:
+		return shuffle_symbols(encoded_string)
+	else:
+		return encoded_string
 
 # Permet d'encoder des nombres avec plus de chiffres
 func add_recursive_index(value: String) -> String:
@@ -139,6 +162,19 @@ func add_recursive_index(value: String) -> String:
 		result = "0" + result
 	
 	return result + value
+
+# Fout le bordel aléatoirement
+func shuffle_symbols(string: String) -> String:
+	for i in len(string):
+		string[i] = either(string[i], symbols_dict.get(string[i]))
+	return string
+
+# Choisit aléatoirement entre les 2 possibilités
+func either(this: Variant, that: Variant) -> Variant:
+	if randi_range(0, 1):
+		return this
+	else:
+		return that
 
 
 # Additionne 2 nombres en additionnant manuellement chaque chiffre de façon à garder
@@ -212,3 +248,7 @@ func _on_option_button_item_selected(index: int) -> void:
 			set_version(2)
 		4:
 			set_version(1)
+
+# Réactualise l'encodage
+func _on_symbols_check_box_toggled(_toggled_on: bool) -> void:
+	_on_text_edit_text_changed()

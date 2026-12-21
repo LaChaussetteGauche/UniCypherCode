@@ -36,6 +36,22 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krggq"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8gbnl"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8rdbp"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1tk4a"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1tk4a"]
 content_margin_left = 6.0
 content_margin_top = 6.0
@@ -200,6 +216,14 @@ Button/fonts/font = ExtResource("1_krggq")
 Button/styles/hover = SubResource("StyleBoxFlat_krggq")
 Button/styles/normal = SubResource("StyleBoxFlat_8gbnl")
 Button/styles/pressed = SubResource("StyleBoxFlat_8rdbp")
+CheckBox/colors/font_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
+CheckBox/colors/font_hover_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
+CheckBox/colors/font_pressed_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_krggq")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_8gbnl")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_8rdbp")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_1tk4a")
 Label/colors/font_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
 Label/fonts/font = ExtResource("1_krggq")
 Label/styles/normal = SubResource("StyleBoxFlat_1tk4a")

@@ -65,7 +65,16 @@ text = "PASTE_BUTTON"
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+offset_transform_visual_only = false
 theme_override_constants/separation = 32
+
+[node name="SymbolsCheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=938019289]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme = ExtResource("2_gekn8")
+text = "SYMBOLS"
 
 [node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=701603504]
 custom_minimum_size = Vector2(90, 43)
@@ -127,6 +136,7 @@ text = "COPY_BUTTON"
 [connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PasteButton" to="." method="_on_paste_button_pressed"]
+[connection signal="toggled" from="MarginContainer/HBoxContainer/VBoxContainer3/SymbolsCheckBox" to="." method="_on_symbols_check_box_toggled"]
 [connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer3/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer3/SwitchButton" to="." method="_on_switch_button_pressed"]
 [connection signal="item_selected" from="MarginContainer/HBoxContainer/VBoxContainer3/OptionButton" to="." method="_on_option_button_item_selected"]
