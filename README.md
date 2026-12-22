@@ -1,3 +1,4 @@
+# UniCypherCode
 Ok donc essentiellement c'est juste une app pour encoder/décoder des messages et donc communiquer en messages secret avec vos potes (et en conséquence détruire de façon permanente votre chat Discord).
 
 # Installation
