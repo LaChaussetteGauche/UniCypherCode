@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://ce3udj4wrvttl"
-path="res://.godot/imported/JetBrainsMonoNerdFontMono-Regular.ttf-aefadd5bf5bcb3c20d99cc6ca0929b9d.fontdata"
+path="res://godot/imported/JetBrainsMonoNerdFontMono-Regular.ttf-aefadd5bf5bcb3c20d99cc6ca0929b9d.fontdata"
 
 [deps]
 
 source_file="res://JetBrainsMonoNerdFontMono-Regular.ttf"
-dest_files=["res://.godot/imported/JetBrainsMonoNerdFontMono-Regular.ttf-aefadd5bf5bcb3c20d99cc6ca0929b9d.fontdata"]
+dest_files=["res://godot/imported/JetBrainsMonoNerdFontMono-Regular.ttf-aefadd5bf5bcb3c20d99cc6ca0929b9d.fontdata"]
 
 [params]
 

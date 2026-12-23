@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="UniCypherCode"
-config/version="1.0"
+config/version="3.5"
 run/main_scene="uid://dritfvqno2qbd"
+config/use_hidden_project_data_directory=false
 config/features=PackedStringArray("4.8", "Forward Plus")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0.06666667, 0.06666667, 0.105882354, 1)
@@ -30,6 +31,7 @@ gdscript/warnings/untyped_declaration=1
 [display]
 
 window/stretch/aspect="ignore"
+window/handheld/orientation=1
 
 [editor_plugins]
 
@@ -179,5 +181,4 @@ locale/translations=PackedStringArray("res://translations.en.translation", "res:
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
 textures/vram_compression/import_etc2_astc=true

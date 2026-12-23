@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://dk7w2mxxops1p"]
+[gd_scene format=3 uid="uid://fxq61y8x0qoi"]
 
-[ext_resource type="Script" uid="uid://bso7kfchsk1oo" path="res://Scripts/encode.gd" id="1_4f5n4"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_yq833"]
+[ext_resource type="Script" uid="uid://bso7kfchsk1oo" path="res://Scripts/encode.gd" id="1_3ofns"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_gekn8"]
 
 [node name="Encode" type="Control" unique_id=1446872324]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_4f5n4")
+script = ExtResource("1_3ofns")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=589147083]
 layout_mode = 1
@@ -19,82 +19,81 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 60
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 60
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=160262597]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=109951026]
 layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1312146776]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1312146776]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="TextEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1079522356]
+[node name="InputEdit" type="TextEdit" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1079522356]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 placeholder_text = "ENCODE_PLACEHOLDER"
 backspace_deletes_composite_character_enabled = true
 wrap_mode = 1
 autowrap_mode = 1
 caret_blink = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1090659635]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1090659635]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ClearButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1001442854]
+[node name="ClearButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1001442854]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 text = "CLEAR_BUTTON"
 
-[node name="PasteButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=937411517]
+[node name="PasteButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=937411517]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 text = "PASTE_BUTTON"
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=773688690]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=680529841]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -30)
+offset_transform_position = Vector2(58, 0)
 offset_transform_visual_only = false
-theme_override_constants/separation = 32
+theme_override_constants/separation = 16
 
-[node name="SymbolsCheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=938019289]
-custom_minimum_size = Vector2(0, 28)
+[node name="OffsetEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=701603504]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme = ExtResource("2_yq833")
-text = "SYMBOLS"
-
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=701603504]
-custom_minimum_size = Vector2(90, 43)
-layout_mode = 2
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 placeholder_text = "OFFSET"
 alignment = 1
 caret_blink = true
 
-[node name="SwitchButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1734408119]
+[node name="SwitchButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1734408119]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_vertical = 4
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 theme_override_font_sizes/font_size = 32
 text = ""
 
-[node name="OptionButton" type="OptionButton" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=944543105]
-custom_minimum_size = Vector2(0, 43)
+[node name="VersionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=944543105]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 alignment = 1
 selected = 0
 item_count = 5
@@ -110,34 +109,44 @@ popup/item_3/id = 3
 popup/item_4/text = "v1.0"
 popup/item_4/id = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=989467949]
+[node name="SymbolsCheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=938019289]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("2_gekn8")
+action_mode = 0
+text = "SYMBOLS"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=989467949]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=897143484]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=897143484]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer" unique_id=408158442]
+[node name="OutputLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer2/ScrollContainer" unique_id=408158442]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 autowrap_mode = 1
 
-[node name="CopyButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=874419548]
+[node name="CopyButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=874419548]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme = ExtResource("2_yq833")
+theme = ExtResource("2_gekn8")
 text = "COPY_BUTTON"
 
-[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PasteButton" to="." method="_on_paste_button_pressed"]
-[connection signal="toggled" from="MarginContainer/HBoxContainer/VBoxContainer3/SymbolsCheckBox" to="." method="_on_symbols_check_box_toggled"]
-[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer3/LineEdit" to="." method="_on_line_edit_text_changed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer3/SwitchButton" to="." method="_on_switch_button_pressed"]
-[connection signal="item_selected" from="MarginContainer/HBoxContainer/VBoxContainer3/OptionButton" to="." method="_on_option_button_item_selected"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/CopyButton" to="." method="_on_copy_button_pressed"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/VBoxContainer/InputEdit" to="." method="_on_input_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PasteButton" to="." method="_on_paste_button_pressed"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/HBoxContainer/OffsetEdit" to="." method="_on_offset_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SwitchButton" to="." method="_on_switch_button_pressed"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/HBoxContainer/VersionButton" to="." method="_on_version_button_item_selected"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer/SymbolsCheckBox" to="." method="_on_symbols_check_box_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer2/CopyButton" to="." method="_on_copy_button_pressed"]

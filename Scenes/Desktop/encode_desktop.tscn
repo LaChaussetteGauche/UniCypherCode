@@ -76,6 +76,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 theme = ExtResource("2_gekn8")
+action_mode = 0
 text = "SYMBOLS"
 
 [node name="OffsetEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=701603504]

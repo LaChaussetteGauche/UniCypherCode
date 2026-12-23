@@ -10,7 +10,7 @@ var had_error := false
 
 # Gère le raccourci pour l'onglet Raccourcis et passe le reste à encode et decode
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("shortcuts"):
+	if Input.is_action_just_pressed("shortcuts") and shortcuts:
 		shortcuts.show()
 	elif encode.visible:
 		encode.input(event)

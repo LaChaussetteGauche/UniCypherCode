@@ -1,0 +1,8 @@
+res://translations.fr.translation
+res://translations.en.translation
+res://Scenes/Mobile/decode_mobile.tscn
+res://theme.tres
+res://Scenes/Mobile/control_mobile.tscn
+res://Scenes/Mobile/encode_mobile.tscn
+res://Scenes/Mobile/settings_mobile.tscn
+res://Scripts/control.gd

@@ -1,0 +1,5 @@
+res://theme.tres::7b64ca14434f27cfa75aa41f0e18b21c::1798048721::res://godot/exported/133200997/export-1b11a992ebcc6f262e4ee4a4db300a0d-theme.res
+res://Scenes/Mobile/control_mobile.tscn::93acd71ef050eb34f05868b9f2b63269::1798048933::res://godot/exported/133200997/export-398d1141909876d953f245e7db0b922f-control_mobile.scn
+res://Scenes/Mobile/decode_mobile.tscn::372e42eb14adb8f6d8bde6aa0a7d0d15::1798048869::res://godot/exported/133200997/export-c96d0a200272d16d455e1f2788511c51-decode_mobile.scn
+res://Scenes/Mobile/encode_mobile.tscn::55c82d297c8288cd245635f9a8d0dfd4::1798048839::res://godot/exported/133200997/export-b622b6c2ba314d62be7623a02c45d166-encode_mobile.scn
+res://Scenes/Mobile/settings_mobile.tscn::77cf537f1aa9d984bd8437082f7d8537::1798048884::res://godot/exported/133200997/export-6ee5421053c497a939924a2e7c0242b5-settings_mobile.scn

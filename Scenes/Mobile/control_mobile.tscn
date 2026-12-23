@@ -1,11 +1,10 @@
-[gd_scene format=3 uid="uid://dhgdekmtns8vh"]
+[gd_scene format=3 uid="uid://n5ddvco4lx86"]
 
-[ext_resource type="Script" uid="uid://eou4qtdttbn" path="res://Scripts/control.gd" id="1_hkn6v"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_78jl4"]
-[ext_resource type="PackedScene" uid="uid://d3hir4cg5kkrd" path="res://Scenes/Desktop/encode_desktop.tscn" id="3_2e13v"]
-[ext_resource type="PackedScene" uid="uid://f7gqau348lam" path="res://Scenes/Desktop/decode_desktop.tscn" id="4_2digq"]
-[ext_resource type="FontFile" uid="uid://ce3udj4wrvttl" path="res://JetBrainsMonoNerdFontMono-Regular.ttf" id="5_ikgu0"]
-[ext_resource type="PackedScene" uid="uid://c4mtrb6a3tq0e" path="res://Scenes/Desktop/settings_desktop.tscn" id="6_mmgd7"]
+[ext_resource type="Script" uid="uid://eou4qtdttbn" path="res://Scripts/control.gd" id="1_wpaqk"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_ucxo1"]
+[ext_resource type="PackedScene" uid="uid://fxq61y8x0qoi" path="res://Scenes/Mobile/encode_mobile.tscn" id="3_degpj"]
+[ext_resource type="PackedScene" uid="uid://r4xqyd8h62bf" path="res://Scenes/Mobile/decode_mobile.tscn" id="4_j605k"]
+[ext_resource type="PackedScene" uid="uid://dretka0m8lpqx" path="res://Scenes/Mobile/settings_mobile.tscn" id="6_ro3to"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jb6w"]
 bg_color = Color(0, 0, 0, 0)
@@ -16,21 +15,11 @@ corner_radius_bottom_left = 8
 shadow_color = Color(0, 0, 0, 0.3137255)
 shadow_size = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
-content_margin_left = 100.0
-content_margin_top = 60.0
-content_margin_right = 100.0
-content_margin_bottom = 60.0
-bg_color = Color(0.06666667, 0.06666667, 0.105882354, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="Control" type="Node" unique_id=785502328]
-script = ExtResource("1_hkn6v")
+script = ExtResource("1_wpaqk")
 
 [node name="Panel" type="ColorRect" parent="." unique_id=153375327]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -56,46 +45,28 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_6jb6w")
 
 [node name="TabContainer" type="TabContainer" parent="Panel/MarginContainer" unique_id=1922060294]
 layout_mode = 2
-theme = ExtResource("2_78jl4")
+theme = ExtResource("2_ucxo1")
 current_tab = 0
 tab_0/title = "ENCODE_TAB"
 tab_1/title = "DECODE_TAB"
-tab_2/title = "SHORTCUTS_TAB"
-tab_3/title = "SETTINGS_TAB"
+tab_2/title = "SETTINGS_TAB"
 
-[node name="Encode" parent="Panel/MarginContainer/TabContainer" unique_id=1446872324 instance=ExtResource("3_2e13v")]
+[node name="Encode" parent="Panel/MarginContainer/TabContainer" unique_id=1446872324 instance=ExtResource("3_degpj")]
+unique_name_in_owner = true
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "ENCODE_TAB"
 
-[node name="Decode" parent="Panel/MarginContainer/TabContainer" unique_id=680072098 instance=ExtResource("4_2digq")]
+[node name="Decode" parent="Panel/MarginContainer/TabContainer" unique_id=680072098 instance=ExtResource("4_j605k")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "DECODE_TAB"
 
-[node name="Shortcuts" type="MarginContainer" parent="Panel/MarginContainer/TabContainer" unique_id=960430162]
+[node name="Settings" parent="Panel/MarginContainer/TabContainer" unique_id=1149841730 instance=ExtResource("6_ro3to")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 60
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 60
 metadata/_tab_index = 2
-metadata/_tab_name = "SHORTCUTS_TAB"
-
-[node name="Label" type="Label" parent="Panel/MarginContainer/TabContainer/Shortcuts" unique_id=1526399891]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_fonts/font = ExtResource("5_ikgu0")
-theme_override_styles/normal = SubResource("StyleBoxFlat_ee4bf")
-text = "SHORTCUTS_LABEL"
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="Settings" parent="Panel/MarginContainer/TabContainer" unique_id=1149841730 instance=ExtResource("6_mmgd7")]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 3
 metadata/_tab_name = "SETTINGS_TAB"
