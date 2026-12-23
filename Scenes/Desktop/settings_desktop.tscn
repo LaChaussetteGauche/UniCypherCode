@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4mtrb6a3tq0e"]
 
-[ext_resource type="Script" uid="uid://bevg8yy6l0rrx" path="res://Desktop/Scripts/settings_desktop.gd" id="1_d28bi"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="1_myhkn"]
+[ext_resource type="Script" uid="uid://bevg8yy6l0rrx" path="res://Scripts/settings.gd" id="1_d28bi"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="1_myhkn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myhkn"]
 bg_color = Color(0.06666667, 0.06666667, 0.105882354, 1)
@@ -57,22 +57,23 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/separation = 32
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=728866692]
+[node name="LanguageLabel" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=728866692]
 layout_mode = 2
 text = "LANGUAGE_BUTTON"
 
-[node name="OptionButton" type="OptionButton" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2073232043]
+[node name="LanguageButton" type="OptionButton" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2073232043]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
 alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=761462287]
+[node name="Signature" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=761462287]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1497983993]
+[node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/Signature" unique_id=1497983993]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.27058825, 0.2784314, 0.3529412, 1)
@@ -80,11 +81,11 @@ theme_override_font_sizes/font_size = 16
 text = "MADE_WITH"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1081570961]
+[node name="Label2" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/Signature" unique_id=1081570961]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.27058825, 0.2784314, 0.3529412, 1)
 theme_override_font_sizes/font_size = 24
 text = ""
 
-[connection signal="item_selected" from="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/LanguageButton" to="." method="_on_language_button_item_selected"]

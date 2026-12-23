@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3hir4cg5kkrd"]
 
-[ext_resource type="Script" uid="uid://bso7kfchsk1oo" path="res://Desktop/Scripts/encode_desktop.gd" id="1_3ofns"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="2_gekn8"]
+[ext_resource type="Script" uid="uid://bso7kfchsk1oo" path="res://Scripts/encode.gd" id="1_3ofns"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_gekn8"]
 
 [node name="Encode" type="Control" unique_id=1446872324]
 layout_mode = 3
@@ -34,7 +34,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="TextEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1079522356]
+[node name="InputEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1079522356]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_gekn8")
@@ -71,12 +72,14 @@ offset_transform_visual_only = false
 theme_override_constants/separation = 32
 
 [node name="SymbolsCheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=938019289]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 theme = ExtResource("2_gekn8")
 text = "SYMBOLS"
 
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=701603504]
+[node name="OffsetEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=701603504]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 43)
 layout_mode = 2
 theme = ExtResource("2_gekn8")
@@ -91,7 +94,8 @@ theme = ExtResource("2_gekn8")
 theme_override_font_sizes/font_size = 32
 text = ""
 
-[node name="OptionButton" type="OptionButton" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=944543105]
+[node name="VersionButton" type="OptionButton" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=944543105]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 theme = ExtResource("2_gekn8")
@@ -119,7 +123,8 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer" unique_id=408158442]
+[node name="OutputLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer" unique_id=408158442]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -133,11 +138,11 @@ layout_mode = 2
 theme = ExtResource("2_gekn8")
 text = "COPY_BUTTON"
 
-[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer/InputEdit" to="." method="_on_input_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PasteButton" to="." method="_on_paste_button_pressed"]
 [connection signal="toggled" from="MarginContainer/HBoxContainer/VBoxContainer3/SymbolsCheckBox" to="." method="_on_symbols_check_box_toggled"]
-[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer3/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer3/OffsetEdit" to="." method="_on_offset_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer3/SwitchButton" to="." method="_on_switch_button_pressed"]
-[connection signal="item_selected" from="MarginContainer/HBoxContainer/VBoxContainer3/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="MarginContainer/HBoxContainer/VBoxContainer3/VersionButton" to="." method="_on_version_button_item_selected"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/CopyButton" to="." method="_on_copy_button_pressed"]

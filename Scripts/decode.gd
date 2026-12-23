@@ -1,10 +1,10 @@
 extends Control
 class_name Decode
 
-@onready var text_edit: TextEdit = $MarginContainer/HBoxContainer/VBoxContainer/TextEdit
-@onready var offset_button: Button = $MarginContainer/HBoxContainer/VBoxContainer3/OffsetButton
-@onready var option_button: OptionButton = $MarginContainer/HBoxContainer/VBoxContainer3/OptionButton
-@onready var label: Label = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/Label
+@onready var input_edit: TextEdit = %InputEdit
+@onready var offset_button: Button = %OffsetButton
+@onready var version_button: OptionButton = %VersionButton
+@onready var output_label: Label = %OutputLabel
 
 var has_error := false
 var version := 3
@@ -28,58 +28,58 @@ var symbols_dict := {
 func input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("clear"):
 		_on_clear_button_pressed()
-		text_edit.release_focus()
+		input_edit.release_focus()
 	if Input.is_action_just_pressed("copy"):
 		_on_copy_button_pressed()
-		text_edit.release_focus()
+		input_edit.release_focus()
 	if Input.is_action_just_pressed("paste"):
 		_on_paste_button_pressed()
-		text_edit.release_focus()
+		input_edit.release_focus()
 	if Input.is_action_just_pressed("switch"):
 		_on_switch_button_pressed()
 	if Input.is_action_just_pressed("focus"):
-		text_edit.grab_focus()
-		text_edit.editable = false
+		input_edit.grab_focus()
+		input_edit.editable = false
 		await get_tree().create_timer(0.1).timeout
-		text_edit.editable = true
+		input_edit.editable = true
 
 # Change la valeur de TextEdit et redécode
 func set_value(value: String) -> void:
-	text_edit.text = value
-	_on_text_edit_text_changed()
+	input_edit.text = value
+	_on_input_edit_text_changed()
 
 # Actualise la version demandée
 func set_version(ver: int) -> void:
 	match ver:
 		3:
 			version = 3
-			option_button.select(2)
+			version_button.select(2)
 		2:
 			version = 2
-			option_button.select(3)
+			version_button.select(3)
 		1:
 			version = 1
-			option_button.select(4)
+			version_button.select(4)
 		_:
 			return
 	
-	_on_text_edit_text_changed()
+	_on_input_edit_text_changed()
 
 # Signale une erreur
 func error() -> void:
 	has_error = true
-	label.add_theme_color_override(&"font_color", Color.hex(0xf38ba8ff))
-	label.text = "ERROR"
+	output_label.add_theme_color_override(&"font_color", Color.hex(0xf38ba8ff))
+	output_label.text = "ERROR"
 
 # Actualise le décodage de TextEdit et l'affiche dans Label
-func _on_text_edit_text_changed() -> void:
+func _on_input_edit_text_changed() -> void:
 	has_error = false
 	var text := ""
-	var text_to_encode := unshuffle(text_edit.text)
-	label.add_theme_color_override(&"font_color", Color.hex(0xcdd6f4ff))
+	var text_to_encode := unshuffle(input_edit.text)
+	output_label.add_theme_color_override(&"font_color", Color.hex(0xcdd6f4ff))
 	
-	if text_edit.text == "":
-		label.text = ""
+	if input_edit.text == "":
+		output_label.text = ""
 		offset_button.text = "OFFSET"
 		return
 	#  Checke si c'est un int donc "ERROR" ne passe pas
@@ -100,7 +100,7 @@ func _on_text_edit_text_changed() -> void:
 	if text == "ERROR":
 		error()
 	else:
-		label.text = text
+		output_label.text = text
 
 # Enlève le bordel
 func unshuffle(string: String) -> String:
@@ -274,7 +274,7 @@ func substract_digits(digit_1: String, digit_2: String, carryover: String) -> Ar
 # Copie le texte de Label s'il n'y a pas d'erreur
 func _on_copy_button_pressed() -> void:
 	if !has_error:
-		DisplayServer.clipboard_set(label.text)
+		DisplayServer.clipboard_set(output_label.text)
 
 # Copie le texte du bouton
 func _on_offset_button_pressed() -> void:
@@ -289,21 +289,21 @@ func _on_switch_button_pressed() -> void:
 	if has_error:
 		owner.switch("")
 	else:
-		owner.switch(label.text, version)
+		owner.switch(output_label.text, version)
 
 # Colle le presse-papier dans TextEdit
 func _on_paste_button_pressed() -> void:
-	text_edit.text = DisplayServer.clipboard_get()
-	_on_text_edit_text_changed()
+	input_edit.text = DisplayServer.clipboard_get()
+	_on_input_edit_text_changed()
 
 # Enlève le texte de TextEdit
 func _on_clear_button_pressed() -> void:
-	text_edit.text = ""
-	_on_text_edit_text_changed()
+	input_edit.text = ""
+	_on_input_edit_text_changed()
 
 
 # Mets à jour la version utilisée
-func _on_option_button_item_selected(index: int) -> void:
+func _on_version_button_item_selected(index: int) -> void:
 	match index:
 		2:
 			set_version(3)

@@ -1,9 +1,9 @@
 extends Node
 
-@onready var panel: ColorRect = $Panel
-@onready var encode: Encode = $Panel/MarginContainer/TabContainer/Encode
-@onready var decode: Decode = $Panel/MarginContainer/TabContainer/Decode
-@onready var shortcuts: MarginContainer = $Panel/MarginContainer/TabContainer/Shortcuts
+@onready var panel: ColorRect = %Panel
+@onready var encode: Encode = %Encode
+@onready var decode: Decode = %Decode
+@onready var shortcuts: MarginContainer = %Shortcuts
 
 var had_error := false
 
@@ -32,14 +32,14 @@ func _process(_delta: float) -> void:
 func switch(value: String, version: int = 0) -> void:
 	if encode.visible:
 		decode.show()
-		decode.text_edit.release_focus()
+		decode.input_edit.release_focus()
 		if version > 0:
 			decode.set_version(version)
 		if value != "":
 			decode.set_value(value)
 	else:
 		encode.show()
-		encode.text_edit.release_focus()
+		encode.input_edit.release_focus()
 		if version > 0:
 			encode.set_version(version)
 		if value != "":

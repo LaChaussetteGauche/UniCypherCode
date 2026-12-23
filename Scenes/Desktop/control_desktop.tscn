@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dritfvqno2qbd"]
 
-[ext_resource type="Script" uid="uid://eou4qtdttbn" path="res://Desktop/Scripts/control_desktop.gd" id="1_wpaqk"]
+[ext_resource type="Script" uid="uid://eou4qtdttbn" path="res://Scripts/control.gd" id="1_wpaqk"]
 [ext_resource type="FontFile" uid="uid://ce3udj4wrvttl" path="res://JetBrainsMonoNerdFontMono-Regular.ttf" id="2_btyrf"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="2_ucxo1"]
-[ext_resource type="PackedScene" uid="uid://d3hir4cg5kkrd" path="res://Desktop/Scenes/encode_desktop.tscn" id="3_btyrf"]
-[ext_resource type="PackedScene" uid="uid://f7gqau348lam" path="res://Desktop/Scenes/decode_desktop.tscn" id="4_dqysy"]
-[ext_resource type="PackedScene" uid="uid://c4mtrb6a3tq0e" path="res://Desktop/Scenes/settings_desktop.tscn" id="6_gkbvx"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_ucxo1"]
+[ext_resource type="PackedScene" uid="uid://d3hir4cg5kkrd" path="res://Scenes/Desktop/encode_desktop.tscn" id="3_btyrf"]
+[ext_resource type="PackedScene" uid="uid://f7gqau348lam" path="res://Scenes/Desktop/decode_desktop.tscn" id="4_dqysy"]
+[ext_resource type="PackedScene" uid="uid://c4mtrb6a3tq0e" path="res://Scenes/Desktop/settings_desktop.tscn" id="6_gkbvx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jb6w"]
 bg_color = Color(0, 0, 0, 0)
@@ -31,6 +31,7 @@ corner_radius_bottom_left = 4
 script = ExtResource("1_wpaqk")
 
 [node name="Panel" type="ColorRect" parent="." unique_id=153375327]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -64,17 +65,20 @@ tab_2/title = "SHORTCUTS_TAB"
 tab_3/title = "SETTINGS_TAB"
 
 [node name="Encode" parent="Panel/MarginContainer/TabContainer" unique_id=1446872324 instance=ExtResource("3_btyrf")]
+unique_name_in_owner = true
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "ENCODE_TAB"
 
 [node name="Decode" parent="Panel/MarginContainer/TabContainer" unique_id=680072098 instance=ExtResource("4_dqysy")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "DECODE_TAB"
 
 [node name="Shortcuts" type="MarginContainer" parent="Panel/MarginContainer/TabContainer" unique_id=960430162]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 100

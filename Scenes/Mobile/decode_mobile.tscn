@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://f7gqau348lam"]
+[gd_scene format=3 uid="uid://dv7o7gchbu75r"]
 
-[ext_resource type="Script" uid="uid://cs15kscnx3rvf" path="res://Desktop/Scripts/decode_desktop.gd" id="1_wa3j5"]
-[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://Desktop/theme.tres" id="3_enoum"]
+[ext_resource type="Script" uid="uid://cs15kscnx3rvf" path="res://Scripts/decode.gd" id="1_yaard"]
+[ext_resource type="Theme" uid="uid://c40cl12jeoyx4" path="res://theme.tres" id="2_qjilm"]
 
 [node name="Decode" type="Control" unique_id=680072098]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_wa3j5")
+script = ExtResource("1_yaard")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=292631537]
 layout_mode = 1
@@ -37,7 +37,7 @@ theme_override_constants/separation = 8
 [node name="TextEdit" type="TextEdit" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1807424194]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 placeholder_text = "DECODE_PLACEHOLDER"
 backspace_deletes_composite_character_enabled = true
 wrap_mode = 1
@@ -52,13 +52,13 @@ theme_override_constants/separation = 8
 [node name="ClearButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=519799908]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 text = "CLEAR_BUTTON"
 
 [node name="PasteButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1860033812]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 text = "PASTE_BUTTON"
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1285264959]
@@ -70,7 +70,7 @@ theme_override_constants/separation = 32
 [node name="OffsetButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=2037607286]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 text = "OFFSET"
 text_overrun_behavior = 3
 
@@ -78,14 +78,14 @@ text_overrun_behavior = 3
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 theme_override_font_sizes/font_size = 32
 text = ""
 
 [node name="OptionButton" type="OptionButton" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1052897572]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 alignment = 1
 selected = 0
 item_count = 5
@@ -115,13 +115,13 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 autowrap_mode = 1
 
 [node name="CopyButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1387204444]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme = ExtResource("3_enoum")
+theme = ExtResource("2_qjilm")
 text = "COPY_BUTTON"
 
 [connection signal="text_changed" from="MarginContainer/HBoxContainer/VBoxContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
