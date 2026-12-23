@@ -82,6 +82,7 @@ func _on_text_edit_text_changed() -> void:
 		label.text = ""
 		offset_button.text = "OFFSET"
 		return
+	#  Checke si c'est un int donc "ERROR" ne passe pas
 	elif !text_to_encode.is_valid_int() or len(text_to_encode) < 2:
 		error()
 		return
@@ -105,7 +106,10 @@ func _on_text_edit_text_changed() -> void:
 func unshuffle(string: String) -> String:
 	for i in len(string):
 		if !string[i].is_valid_int():
-			string[i] = symbols_dict.get(string[i])
+			if symbols_dict.has(string[i]):
+				string[i] = symbols_dict.get(string[i])
+			else:
+				return "ERROR"
 	
 	return string
 
